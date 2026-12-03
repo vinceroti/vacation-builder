@@ -51,8 +51,12 @@ export function themeVars(sceneId: string, paletteId: string, season: Season, da
         notepad: '#fdfdfd',
         'tint-1': 'rgb(143 163 196 / 0.22)', 'tint-2': alpha(p.brand300, 0.14),
       }
+  // The "psst… tap the ___" hint sits on the ground: dark ink on light ground, light ink on dark.
+  const g = parseInt((scene.ground ?? '#ffffff').slice(1), 16)
+  const lum = (0.299 * ((g >> 16) & 255) + 0.587 * ((g >> 8) & 255) + 0.114 * (g & 255)) / 255
+  const hint = lum > 0.55 ? p.night900 : '#eef0f4'
   // Scene colours may override `roof`, `window-glow`, `flake`…
-  return { ...brand, ...shared, ...page, ...scene }
+  return { ...brand, ...shared, ...page, hint, ...scene }
 }
 
 const block = (sel: string, vars: Record<string, string>, scheme: string) =>

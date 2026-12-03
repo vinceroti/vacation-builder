@@ -230,7 +230,7 @@ const days = Array.from({ length: n }, (_, i) => {
       date,
       theme: 'Arrive & settle in',
       items: [
-        { time: clock(checkIn), start: checkIn, icon: 'cabin', aside: 'home sweet home', title: `Check in to ${stayName.toLowerCase().startsWith('our') ? stayName.toLowerCase() : `the ${stayName.toLowerCase()}`}`, description: 'Unpack, get comfy, and go for a first look around.' },
+        { time: clock(checkIn), start: checkIn, icon: 'cabin', aside: 'home sweet home', title: /^our\b/i.test(stayName) ? 'Check in' : `Check in: ${stayName}`, description: 'Unpack, get comfy, and go for a first look around.' },
         { time: 'Evening', start: '18:30', end: '21:00', icon: 'dinner', title: 'First-night dinner', description: 'Somewhere cozy and close by.', tag: 'Book ahead' },
       ],
     }
@@ -277,7 +277,7 @@ if (pet) {
     icon: pet.kind === 'cat' ? 'paw' : 'pup',
     title: `Bringing ${P}`,
     items: [
-      `**Confirm ${stayName.toLowerCase().startsWith('our') ? 'the stay' : `the ${stayName.toLowerCase()}`} is pet-friendly** and ask about any pet fee.`,
+      '**Confirm the stay is pet-friendly** and ask about any pet fee.',
       `Pack ${P}’s bed, bowls, food and a favorite toy so it feels like home.`,
     ],
     note: 'best little travel buddy',

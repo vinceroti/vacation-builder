@@ -9,6 +9,69 @@ Netlify, GitHub Pages, anywhere.
 
 Vue 3 + Vite + TypeScript, Tailwind CSS v4, GSAP (lazy-loaded). Uses yarn.
 
+![The sample trip: an illustrated lake cabin scene with the title "Lake Tahoe", a countdown, and two little people with their dog](docs/screenshots/hero-mountain-cabin.webp)
+
+## What you get
+
+*All screenshots are made-up sample trips generated with `yarn new-trip`.*
+
+**Pick a scene and a palette.** Each has a day and a night (dark mode) version.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/hero-beach.webp" alt="Beach scene: Maui, with a beach bar, beach huts, palms and a sailboat"></td>
+    <td width="50%"><img src="docs/screenshots/hero-city.webp" alt="City scene: Lisbon, a row of townhouses with café awnings and street lamps"></td>
+  </tr>
+  <tr>
+    <td align="center"><code>beach</code> · <code>coastal</code></td>
+    <td align="center"><code>city</code> · <code>metro</code></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/hero-countryside-dark.webp" alt="Countryside scene at night: Tuscany, a farmhouse and pergola strung with lights"></td>
+    <td><img src="docs/screenshots/hero-mountain-cabin-dark.webp" alt="Mountain cabin scene at night: lit cabins on a lake under snowy peaks"></td>
+  </tr>
+  <tr>
+    <td align="center"><code>countryside</code> · <code>tuscan</code> (night)</td>
+    <td align="center"><code>mountain-cabin</code> · <code>alpine</code> (night)</td>
+  </tr>
+</table>
+
+**Made for phones first.**
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/mobile-mountain-cabin.webp" alt="Mobile view of the mountain cabin trip"></td>
+    <td><img src="docs/screenshots/mobile-beach.webp" alt="Mobile view of the beach trip"></td>
+    <td><img src="docs/screenshots/mobile-city.webp" alt="Mobile view of the city trip"></td>
+    <td><img src="docs/screenshots/mobile-countryside.webp" alt="Mobile view of the countryside trip"></td>
+  </tr>
+</table>
+
+**A sealed love note and the trip at a glance** (dates, stay, live forecast, sunset):
+
+![An open envelope with a handwritten note on lined paper, above four cards: dates, stay, forecast and sunset](docs/screenshots/note-and-glance.webp)
+
+**An itinerary that knows what time it is.** The current or next stop lights up on its own, with
+"Or…" alternatives, booking tags and handwritten margin notes:
+
+![Three day columns with timeline items, an "Up next" highlight and an alternative activity](docs/screenshots/itinerary.webp)
+
+**Practical tips and a packing checklist** (it remembers what you've ticked):
+
+![Tip cards for getting there and bringing the dog, next to a notepad packing checklist](docs/screenshots/know-before-you-go.webp)
+
+<table>
+  <tr>
+    <td width="32%"><img src="docs/screenshots/itinerary-dark-mobile.webp" alt="The itinerary on a phone in dark mode, with day tabs"></td>
+    <td>
+      <p><b>Dark mode</b> everywhere, and day tabs on phones.</p>
+      <p><b>Plus:</b> a polaroid "Memories of us" wall (and one for the pet), a post-trip photo gallery with a lightbox,
+      falling snow, tap-to-twinkle lights, and a link-preview image generated from your scene:</p>
+      <img src="public/og-image.png" alt="Link preview image: the cabin scene at night with the trip title">
+    </td>
+  </tr>
+</table>
+
 ## Start a new trip
 
 Click **Use this template** on GitHub (or clone), then:

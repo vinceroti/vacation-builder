@@ -188,7 +188,7 @@ const countdownSr = computed(() => {
     <!-- A little nudge to play with the village -->
     <p
       v-if="!discovered"
-      class="script pointer-events-none absolute bottom-9 left-4 z-10 flex items-end gap-1 text-2xl leading-none text-night-900 sm:bottom-12 sm:left-[9%]"
+      class="script pointer-events-none absolute bottom-9 left-4 z-10 flex items-end gap-1 text-2xl leading-none text-[var(--hint)] sm:bottom-12 sm:left-[9%]"
       aria-hidden="true"
     >
       {{ copy.sceneHint }}

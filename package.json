@@ -1,0 +1,39 @@
+{
+  "name": "vacation-builder",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "new-trip": "node scripts/new-trip.mjs",
+    "dev": "vite",
+    "build": "vue-tsc -b && node scripts/og-image.mjs && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc -b",
+    "og": "node scripts/og-image.mjs",
+    "photos": "node scripts/photos.mjs gallery",
+    "memories": "node scripts/photos.mjs memories",
+    "deploy": "bash scripts/deploy.sh"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.0",
+    "@fontsource/dm-serif-display": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@vueuse/core": "^15.1.0",
+    "gsap": "^3.15.1",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/tsconfig": "^0.9.1",
+    "opentype.js": "^2.0.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "vue-tsc": "^3.3.14"
+  },
+  "packageManager": "yarn@1.22.22",
+  "description": "A cutesy one-page trip site: countdown, itinerary, tips, packing list and photo walls, from one config file."
+}

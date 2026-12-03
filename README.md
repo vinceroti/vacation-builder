@@ -1,0 +1,218 @@
+# Vacation Builder
+
+A cutesy one-page site for a trip: an illustrated hero with a live countdown, an itinerary that
+highlights what's *happening now*, practical tips, a packing checklist, a sealed love note, a polaroid
+wall of memories and a post-trip photo gallery. Light and dark mode, and a link-preview image.
+
+Everything comes from **one config file**, `src/trip.config.ts`. Fully static: it runs on plain S3,
+Netlify, GitHub Pages, anywhere.
+
+Vue 3 + Vite + TypeScript, Tailwind CSS v4, GSAP (lazy-loaded). Uses yarn.
+
+## Start a new trip
+
+Click **Use this template** on GitHub (or clone), then:
+
+```bash
+yarn install
+yarn new-trip   # a few questions → writes src/trip.config.ts
+yarn dev        # http://localhost:5173
+```
+
+The wizard asks where, when, who (plus a pet), which scene and palette, where you're staying, and
+whether to add a love note. It can look up the timezone and coordinates for you (via Open-Meteo's free
+geocoding; it asks first). It writes a skeleton itinerary, tips and a packing list for you to fill in.
+Your previous config is saved to `.trip.config.backup.ts`.
+
+The repo ships with a sample trip (a Lake Tahoe cabin weekend for Alex, Sam and Biscuit the dog) so you
+can see everything working before you start.
+
+## Scenes and palettes
+
+| Scene            | Seasons         | What's in it                                            |
+| ---------------- | --------------- | ------------------------------------------------------- |
+| `snowy-village`  | winter          | half-timbered houses, an onion-dome church, snowy peaks |
+| `mountain-cabin` | winter / summer | an A-frame and log cabins on a lake, peaks behind       |
+| `beach`          | summer          | a beach bar, beach huts, palms and a sailboat           |
+| `city`           | summer / winter | townhouses, cafés with awnings, lamps, a skyline        |
+| `countryside`    | summer / winter | a farmhouse, cypress lane, vineyard and a pergola       |
+
+Palettes: `christmas`, `alpine`, `coastal`, `tuscan`, `metro`. Page backgrounds stay neutral in all of them.
+
+Every scene has string lights you can **Twinkle**, windows you can tap on and off, and the travellers
+(1–4 of them, plus a dog or cat) standing in the foreground. They wear coats and beanies and carry cocoa in
+winter, or tees with iced drinks in summer. `season` defaults from the scene and the trip dates.
+
+**Try other looks without editing anything:** add `?scene=beach&palette=coastal&season=summer` to the URL.
+
+## The config
+
+`src/trip.config.ts` is fully typed (see `src/lib/types.ts`), so your editor autocompletes every option.
+The main pieces:
+
+```ts
+export default defineTrip({
+  title: 'Lake Tahoe',                     // the big word in the hero
+  subtitle: 'A Winter Cabin Weekend',
+  place: 'South Lake Tahoe, California',   // for the link preview
+  people: [{ name: 'Alex', skin: 'medium', hair: '#2b1d16', hairStyle: 'long' }, { name: 'Sam' }],
+  pet: { name: 'Biscuit', kind: 'dog', fur: '#c98d4e', sweater: true },   // or null
+
+  scene: 'mountain-cabin',
+  palette: 'alpine',
+  season: 'winter',                        // optional
+  snow: true,                              // falling snow + a toggle (defaults to winter)
+
+  timezone: 'America/Los_Angeles',         // all dates/times below are local to the trip
+  location: { lat: 38.94, lon: -119.98 },  // for the live forecast; null hides it
+  units: 'imperial',                       // or 'metric'
+
+  stay: { name: 'Lakeside cabin', checkIn: { date: '2027-02-12', time: '16:00' }, checkOut: { … } },
+  sunset: '~5:35 PM',                      // optional card
+  info: { url: 'https://…', label: 'visitlaketahoe.com' },  // optional link under the tips
+  loveNote: { to: 'Alex', from: 'Sam', body: '…' },         // optional; blank lines = paragraphs
+
+  days: [ … ],          // the itinerary (any number of days)
+  tips: [ … ],          // "Know before you go" cards
+  packingList: [ … ],
+  memories: { … },      // photo captions, see below
+  gallery: { … },
+  unlisted: true,       // keep it out of search engines (default)
+  copy: { … },          // optional: override any line of text (tagline, footer, headings…)
+})
+```
+
+### Itinerary items
+
+```ts
+{
+  time: 'Afternoon',        // the label shown in the big hanging-time column
+  start: '13:00',           // 24h, trip-local; drives the "Happening now / Up next" highlight
+  end: '16:00',             // optional (defaults to start + 1h)
+  icon: 'hike',             // see IconName in src/lib/types.ts
+  title: 'Snowshoe walk',
+  description: '…',
+  tag: 'Book ahead',        // or 'Free' (optional)
+  note: 'Check trail conditions first',   // optional small print
+  aside: 'bring the camera!',             // optional handwritten margin note
+  alternatives: [           // optional "Or…" options
+    { icon: 'mountain', title: 'Gondola ride', description: '…', tag: 'Book ahead' },
+  ],
+}
+```
+
+Up to three days show side by side on desktop; longer trips (and phones) get day tabs.
+
+### Tips
+
+```ts
+{ icon: 'car', title: 'Getting there', items: ['Roads may need **chains or 4WD**.', '…'], note: 'optional handwritten line' }
+```
+
+Wrap words in `**double asterisks**` to bold them. A card with the `pup` or `paw` icon gets paw-print bullets.
+
+### Preview any moment
+
+Add `?now=` with a trip-local time to see the countdown, "Day 2 / 3" and the highlights as they'll look then,
+e.g. `/?now=2027-02-13T11:00`.
+
+## Photos
+
+### Memories of us
+
+A polaroid wall of favorite photos from before the trip.
+
+1. Copy photos into `memories-raw/` (git-ignored), named so they sort in order.
+2. `yarn memories`: resizes to WebP, auto-rotates, **strips all EXIF/GPS metadata**, makes thumbnails
+   and blur-up placeholders.
+3. Add captions in the config, keyed by the output filename:
+
+   ```ts
+   memories: {
+     '01-first-date.webp': { caption: 'where it all started', when: 'Seattle · 2023' },
+     '02-paris.webp': { caption: 'bonjour', when: 'Paris · 2024', focus: '50% 80%' },
+   },
+   ```
+
+   `focus` is a CSS object-position for the square crop, if it cuts off faces.
+
+Name a file `pet-…` (e.g. `pet-01-pajamas.jpg`) and it goes on the pet's own wall instead.
+The section is hidden on the live site until it has photos; in `yarn dev` it shows placeholders.
+
+### After the trip
+
+1. Copy originals into `photos-raw/` (git-ignored), then `yarn photos` (same processing).
+2. Optional captions and day tags (which turn on day filter chips):
+
+   ```ts
+   gallery: { '01-sunset.webp': { caption: 'sunset on the lake', day: '2027-02-12' } },
+   ```
+
+3. Redeploy. Until there are photos, the section shows a "Photos coming after the trip" frame.
+
+## Link preview + favicon
+
+`yarn build` renders `public/og-image.png` (1200×630, the hero scene at night with your title) and a
+favicon in your palette. Run `yarn og` to regenerate them on their own.
+
+Social apps need an **absolute** image URL, so set `SITE_URL` when building or deploying
+(e.g. `SITE_URL=https://trip.example.com`). It's added to `og:image` and `og:url`.
+
+## Deploying to S3 + CloudFront on a subdomain
+
+### One-time AWS setup
+
+Example subdomain: `trip.example.com`.
+
+1. **S3 bucket.** Create a bucket, e.g. `trip.example.com`. Keep *Block all public access* **on**;
+   CloudFront reads it privately.
+2. **Certificate (ACM).** In **us-east-1** (CloudFront only uses certificates from there), request a public
+   certificate for `trip.example.com` (or `*.example.com`, reusable for every trip) with DNS validation.
+3. **CloudFront distribution.**
+   - Origin: the S3 bucket (REST endpoint, not the website endpoint), with **Origin access control (OAC)**.
+     Let CloudFront update the bucket policy.
+   - Viewer protocol policy: *Redirect HTTP to HTTPS*.
+   - Alternate domain name: `trip.example.com`, with the ACM certificate.
+   - **Default root object: `index.html`** (otherwise the root URL returns AccessDenied).
+   - Cache policy *CachingOptimized*, compression on.
+4. **DNS.** A Route 53 **A/AAAA alias** to the distribution, or a **CNAME** `trip → dxxxx.cloudfront.net`.
+
+### Each deploy
+
+Requires the AWS CLI with credentials that can write to the bucket and create invalidations.
+
+```bash
+BUCKET=trip.example.com \
+CF_DISTRIBUTION_ID=E123ABC456 \
+SITE_URL=https://trip.example.com \
+yarn deploy
+```
+
+It builds, syncs hashed assets with a 1-year immutable cache, uploads `index.html` with `no-cache` and
+the favicon/OG image with a 1-day cache, then invalidates `/index.html` and `/`.
+
+## Notes
+
+- **Unlisted by default.** `index.html` gets `<meta name="robots" content="noindex, …">`, so search engines
+  leave it out of results. `robots.txt` stays crawlable on purpose (they need to see that tag). Set
+  `unlisted: false` to allow indexing.
+- **Privacy.** Photos are stripped of EXIF/GPS by the scripts. The page is public to anyone with the link,
+  so skip photos with strangers in them.
+- **Accessibility.** Respects reduced motion, keyboard-navigable tabs and lightbox, and every scene is
+  decorative (`aria-hidden`), with the same fun available from the Twinkle button.
+
+## Project map
+
+```
+src/trip.config.ts        ← your trip
+src/lib/types.ts          config types (TripConfig, IconName…)
+src/lib/resolve.ts        derives labels, dates, season and default copy from the config
+src/lib/time.ts           timezone-aware date helpers
+src/scene/                hero scenes (kit.ts = shared drawing, scenes/*.ts = presets)
+src/theme/                palettes + the CSS variables built from scene + palette
+src/components/           the page sections
+scripts/new-trip.mjs      the wizard
+scripts/photos.mjs        photo processing
+scripts/og-image.mjs      link preview + favicon
+scripts/deploy.sh         S3 + CloudFront deploy
+```

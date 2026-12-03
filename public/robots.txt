@@ -1,0 +1,4 @@
+# This site is unlisted. Crawling stays allowed so search engines can read the
+# page's <meta name="robots" content="noindex"> and keep it out of results.
+User-agent: *
+Allow: /

@@ -81,6 +81,7 @@ const scene = inlineVars(
     season: t.season,
     people: config.people,
     pet: t.pet ? { kind: t.pet.kind, fur: t.pet.fur, stripes: t.pet.stripes, sweater: t.pet.sweater } : null,
+    tripType: t.tripType,
     staticSnow: t.snow,
   }),
   night,

@@ -59,28 +59,35 @@ export function resolveTrip(config: TripConfig, o: Overrides = {}) {
   }))
 
   const names = config.people.map((p) => p.name)
+  const tripType =
+    config.tripType ?? (config.people.some((p) => p.kid) ? 'family' : names.length === 2 ? 'couple' : 'friends')
+  const couple = tripType === 'couple'
+  const who = { couple: names.length === 2 ? ', just the two of us' : '', family: ', the whole family', friends: ', the whole crew' }[tripType]
   const month = Number(first.slice(5, 7))
   const christmassy = season === 'winter' && month === 12
   const weekend = days.length <= 3 && days.some((d) => ['Fri', 'Sat', 'Sun'].includes(d.short))
   const n = days.length
 
   const copy: Copy = {
-    tagline: christmassy
-      ? 'our cozy little Christmas getaway'
-      : season === 'winter'
-        ? 'our cozy little getaway'
-        : 'our little escape',
+    tagline: {
+      couple: christmassy ? 'our cozy little Christmas getaway' : season === 'winter' ? 'our cozy little getaway' : 'our little escape',
+      family: christmassy ? 'our cozy family Christmas' : season === 'winter' ? 'our cozy family getaway' : 'our family escape',
+      friends: christmassy ? 'the crew’s Christmas getaway' : season === 'winter' ? 'the crew’s cozy getaway' : 'the crew’s big escape',
+    }[tripType],
     glanceTitle: weekend ? 'the weekend at a glance' : 'the trip at a glance',
-    itineraryIntro: `${WORDS[n] ?? n} ${n === 1 ? 'day' : 'days'}${names.length === 2 ? ', just the two of us' : ''}, no rush. Today and the next stop light up on their own.`,
+    itineraryIntro: `${WORDS[n] ?? n} ${n === 1 ? 'day' : 'days'}${who}, no rush. Today and the next stop light up on their own.`,
     packingTitle: season === 'winter' ? 'Pack the cozy stuff' : 'Pack the sunny stuff',
     packedMessage: `all packed! ${config.title}, here we come`,
-    memoriesSubtitle: 'Every trip that got us here.',
+    memoriesTitle: { couple: 'Memories of us', family: 'Family memories', friends: 'Memories of the crew' }[tripType],
+    memoriesSubtitle: {
+      couple: 'Every trip that got us here.',
+      family: 'Every family trip that got us here.',
+      friends: 'The crew, through the years.',
+    }[tripType],
+    noteSignoff: tripType === 'friends' ? 'Cheers,' : 'Love,',
     galleryTitle: `${config.title}, in photos`,
-    footerLine:
-      season === 'winter'
-        ? 'Here’s to cozy nights, twinkly lights and many more trips together.'
-        : 'Here’s to sunny days, warm nights and many more trips together.',
-    footerSmall: season === 'winter' ? 'made with love (and a lot of cocoa)' : 'made with love (and a lot of sunscreen)',
+    footerLine: `${season === 'winter' ? 'Here’s to cozy nights, twinkly lights' : 'Here’s to sunny days, warm nights'} and many more ${{ couple: 'trips together', family: 'family trips', friends: 'trips with this crew' }[tripType]}.`,
+    footerSmall: `made with ${tripType === 'friends' ? 'good company' : 'love'} (and a lot of ${season === 'winter' ? 'cocoa' : 'sunscreen'})`,
     footerWhen: christmassy ? `Christmas ${year(first)}` : `${MONTHS[month - 1]} ${year(first)}`,
     sceneHint: `psst… tap ${scene.tapWhat}`,
     ...config.copy,
@@ -88,6 +95,10 @@ export function resolveTrip(config: TripConfig, o: Overrides = {}) {
 
   return {
     config,
+    tripType,
+    couple,
+    /** The little doodle sprinkled around the page: hearts for couples, stars otherwise. */
+    accent: (couple ? 'heart' : 'star') as 'heart' | 'star',
     sceneId: scene.id,
     scene,
     paletteId,

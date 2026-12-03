@@ -20,7 +20,12 @@ export interface Person {
   /** Hair colour (any CSS colour). */
   hair?: string
   hairStyle?: 'short' | 'long' | 'bun'
+  /** Drawn smaller. */
+  kid?: boolean
 }
+
+/** couple = hearts; family / friends = stars. */
+export type TripType = 'couple' | 'family' | 'friends'
 
 export interface PetLook {
   kind: 'dog' | 'cat'
@@ -237,13 +242,15 @@ interface FigureLook {
   pom: string
   lean: number
   side: 1 | -1
+  scale: number
 }
 
 /** One little person: winter = puffy coat, scarf, beanie and a mug; summer = tee, shorts and an iced drink. */
 function figure(fx: number, fy: number, o: FigureLook) {
   const cheek = '#f08a9a'
   const dark = '#2b2a33'
-  let g = `<g transform="rotate(${o.lean} ${fx} ${fy})">`
+  const sc = o.scale === 1 ? '' : ` translate(${fx} ${fy}) scale(${o.scale}) translate(${-fx} ${-fy})`
+  let g = `<g transform="rotate(${o.lean} ${fx} ${fy})${sc}">`
 
   // long hair falls behind the shoulders
   if (o.hairStyle === 'long') {
@@ -358,14 +365,35 @@ const SCARF = ['var(--glow)', 'var(--heart)', 'var(--brand-300)', 'var(--heart-3
 const HAT = ['#f7f7f4', 'var(--heart)', 'var(--glow)', 'var(--brand-300)']
 const POM = ['var(--heart)', '#f7f7f4', 'var(--heart)', '#f7f7f4']
 
+const HEART = (cx: number, y: number) =>
+  `M${cx} ${y}c-3-2.2-6-4.6-6-7.6 0-2.2 2.6-3.6 4.4-2.2.7.5 1.2 1.1 1.6 1.8.4-.7.9-1.3 1.6-1.8 1.8-1.4 4.4 0 4.4 2.2 0 3-3 5.4-6 7.6z`
+const STAR = (cx: number, y: number) =>
+  `M${cx} ${y - 13}l2.1 4.6 5 .5-3.8 3.4 1.1 4.9-4.4-2.6-4.4 2.6 1.1-4.9-3.8-3.4 5-.5z`
+
 /**
- * The travellers (1–4) side by side, plus the pet. Click target: #h-couple.
- * `trail` draws footprints in the snow/sand behind them.
+ * The travellers (1–6) side by side, plus the pet. Click target: #h-couple.
+ * `trail` draws footprints in the snow/sand behind them. Couples get a floating heart; others a star.
  */
-export function party(cx: number, fy: number, people: Person[], petLook: PetLook | null, season: Season, trail = true) {
-  const n = Math.max(1, Math.min(4, people.length))
-  const gap = 23
-  const x0 = cx - ((n - 1) * gap) / 2
+export function party(
+  cx: number,
+  fy: number,
+  people: Person[],
+  petLook: PetLook | null,
+  season: Season,
+  trail = true,
+  type: TripType = 'couple',
+) {
+  const group = (people.length ? people : [{ name: '' }]).slice(0, 6)
+  const n = group.length
+  const widths = group.map((p) => (p.kid ? 17 : 23))
+  const span = widths.slice(1).reduce((a, w, i) => a + (w + widths[i]) / 2, 0)
+  const xs: number[] = []
+  let acc = cx - span / 2
+  group.forEach((_, i) => {
+    if (i > 0) acc += (widths[i] + widths[i - 1]) / 2
+    xs.push(acc)
+  })
+  const x0 = xs[0]
   let out = '<g id="h-couple">'
   if (trail) {
     for (let i = 0; i < 6; i++) {
@@ -375,10 +403,10 @@ export function party(cx: number, fy: number, people: Person[], petLook: PetLook
       out += `<ellipse cx="${x + 6}" cy="${y + 4}" rx="3.2" ry="1.5" ${fill('ground-shade')} opacity=".8"/>`
     }
   }
-  out += `<ellipse cx="${cx}" cy="${fy + 1}" rx="${18 + n * 6}" ry="4" fill="#1a2238" opacity=".15"/>`
+  out += `<ellipse cx="${cx}" cy="${fy + 1}" rx="${18 + span / 2}" ry="4" fill="#1a2238" opacity=".15"/>`
   for (let i = 0; i < n; i++) {
-    const p = people[i] ?? { name: '' }
-    const x = x0 + i * gap
+    const p = group[i]
+    const x = xs[i]
     const rel = n === 1 ? 0 : i / (n - 1) - 0.5
     out += figure(x, fy, {
       season,
@@ -391,9 +419,10 @@ export function party(cx: number, fy: number, people: Person[], petLook: PetLook
       pom: POM[i % 4],
       lean: n === 1 ? 0 : -rel * 10,
       side: rel <= 0 ? 1 : -1,
+      scale: p.kid ? 0.72 : 1,
     })
   }
-  const right = x0 + (n - 1) * gap
+  const right = xs[n - 1]
   if (petLook) {
     out += pet(right + 29, fy, petLook)
     if (trail) {
@@ -403,7 +432,10 @@ export function party(cx: number, fy: number, people: Person[], petLook: PetLook
     }
   }
   if (n >= 2) {
-    out += `<path class="hs-heart" d="M${cx} ${fy - 64}c-3-2.2-6-4.6-6-7.6 0-2.2 2.6-3.6 4.4-2.2.7.5 1.2 1.1 1.6 1.8.4-.7.9-1.3 1.6-1.8 1.8-1.4 4.4 0 4.4 2.2 0 3-3 5.4-6 7.6z" ${fill('heart')}/>`
+    out +=
+      type === 'couple'
+        ? `<path class="hs-heart" d="${HEART(cx, fy - 64)}" ${fill('heart')}/>`
+        : `<path class="hs-heart" d="${STAR(cx, fy - 64)}" ${fill('glow')}/>`
   }
   out += '</g>'
   return out

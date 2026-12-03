@@ -168,11 +168,31 @@ const end = await ask('Last day (YYYY-MM-DD)', addDays(start, 2), (a) =>
 // --- Who -----------------------------------------------------------------
 const names = (await ask('Who’s going? (names, comma-separated)', '', (a) => {
   const n = a.split(',').map((s) => s.trim()).filter(Boolean).length
-  return n >= 1 && n <= 4 ? '' : 'One to four names, e.g. Alex, Sam'
+  return n >= 1 && n <= 6 ? '' : 'One to six names, e.g. Alex, Sam'
 }))
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean)
+const tripType =
+  names.length === 1
+    ? 'friends'
+    : await pick(
+        'What kind of trip is it?',
+        [
+          { value: 'couple', label: 'Couple', hint: 'hearts, a love note, romantic wording' },
+          { value: 'family', label: 'Family', hint: 'stars, family wording, kids drawn smaller' },
+          { value: 'friends', label: 'Friends', hint: 'stars, "the crew" wording' },
+        ],
+        names.length === 2 ? 0 : 1,
+      )
+let kids = []
+if (tripType === 'family') {
+  const k = await ask('Which of them are kids? (names, comma-separated, or Enter for none)', '', (a) => {
+    const bad = a.split(',').map((x) => x.trim()).filter((x) => x && !names.includes(x))
+    return bad.length ? `Not in the list: ${bad.join(', ')}` : ''
+  })
+  kids = k.split(',').map((x) => x.trim()).filter(Boolean)
+}
 const petName = await ask('Bringing a pet? Its name, or Enter for none', '')
 let pet = null
 if (petName) {
@@ -201,9 +221,11 @@ const checkIn = await ask('Check-in time (24h HH:MM)', '15:00', (a) => (isTime(a
 const checkOut = await ask('Check-out time (24h HH:MM)', '11:00', (a) => (isTime(a) ? '' : 'Use 24h HH:MM, e.g. 11:00'))
 
 let loveNote = null
-if (names.length >= 2 && (await yes('Add a sealed love note near the top?', false))) {
-  const to = await ask('To', names[1])
-  const from = await ask('From', names.find((n) => n !== to) ?? names[0])
+const noteQ = tripType === 'couple' ? 'Add a sealed love note near the top?' : 'Add a sealed note near the top (a welcome, a surprise…)?'
+if (names.length >= 2 && (await yes(noteQ, false))) {
+  const grown = names.filter((n) => !kids.includes(n))
+  const to = await ask('To', tripType === 'couple' ? names[1] : tripType === 'family' ? 'everyone' : 'the crew')
+  const from = await ask('From', grown.find((n) => n !== to) ?? names[0])
   const body = await ask('The note (one line is fine; edit it properly in the config later)', 'Can’t wait for this one. Love you.')
   loveNote = { to, from, body }
 }
@@ -295,7 +317,8 @@ const config = {
   title,
   subtitle,
   place,
-  people: names.map((name) => ({ name })),
+  tripType,
+  people: names.map((name) => (kids.includes(name) ? { name, kid: true } : { name })),
   pet,
   scene,
   palette,
@@ -340,6 +363,6 @@ ${c.green('✓')} Wrote src/trip.config.ts${existsSync(BACKUP) ? c.dim(' (old on
 Next:
   ${c.bold('yarn dev')}                 see it at http://localhost:5173
   edit ${c.bold('src/trip.config.ts')}   fill in the itinerary, tips and packing list
-  ${c.bold('yarn memories')}            add photos of you two (put them in memories-raw/ first)
+  ${c.bold('yarn memories')}            add photos from past trips (put them in memories-raw/ first)
   ${c.bold('yarn deploy')}              build + upload (see README)
 `)

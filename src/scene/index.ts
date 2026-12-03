@@ -5,7 +5,7 @@
  * Colours are CSS custom properties, so the same scene re-lights itself for dark mode.
  * scripts/og-image.mjs reuses it with the night colours inlined (see `inlineVars`).
  */
-import { SCENE_H, SCENE_W, fill, party, r1, rng, stars, type Person, type PetLook, type Season } from './kit'
+import { SCENE_H, SCENE_W, fill, party, r1, rng, stars, type Person, type PetLook, type Season, type TripType } from './kit'
 import type { SceneDef } from './types'
 import { snowyVillage } from './scenes/snowyVillage'
 import { mountainCabin } from './scenes/mountainCabin'
@@ -14,7 +14,7 @@ import { city } from './scenes/city'
 import { countryside } from './scenes/countryside'
 
 export { SCENE_W, SCENE_H }
-export type { Season, Person, PetLook, SceneDef }
+export type { Season, Person, PetLook, SceneDef, TripType }
 
 export const scenes: Record<string, SceneDef> = {
   'snowy-village': snowyVillage,
@@ -33,6 +33,7 @@ export interface HeroOptions {
   season: Season
   people: Person[]
   pet: PetLook | null
+  tripType?: TripType
   /** Static flakes baked into the image (used for the OG image). */
   staticSnow?: boolean
 }
@@ -109,7 +110,7 @@ export function heroSvg(o: HeroOptions): string {
 </g>
 <g id="h-front">
   ${p.front}
-  ${party(p.spot[0], p.spot[1], o.people, o.pet, o.season, p.trail ?? false)}
+  ${party(p.spot[0], p.spot[1], o.people, o.pet, o.season, p.trail ?? false, o.tripType)}
   ${p.overlay ?? ''}
 </g>
 ${flakes}

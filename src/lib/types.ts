@@ -22,6 +22,8 @@ export interface Traveller {
   /** Any CSS colour. */
   hair?: string
   hairStyle?: 'short' | 'long' | 'bun'
+  /** Drawn smaller in the scene. */
+  kid?: boolean
 }
 
 export type Tag = 'Book ahead' | 'Free'
@@ -100,7 +102,13 @@ export interface TripConfig {
   subtitle: string
   /** Place line for the link preview, e.g. "Lake Tahoe, California". */
   place: string
-  /** Who's going: one to four people. Skin/hair only change the little illustrated figures. */
+  /**
+   * What kind of trip: sets the tone. `couple` gets hearts and romantic wording; `family` and
+   * `friends` get stars and wording to match. Defaults to `family` if anyone is a kid,
+   * `couple` for two people, otherwise `friends`.
+   */
+  tripType?: 'couple' | 'family' | 'friends'
+  /** Who's going: one to six people. Skin/hair/kid only change the little illustrated figures. */
   people: Traveller[]
   pet?: Pet | null
 
@@ -129,7 +137,7 @@ export interface TripConfig {
   /** Official info page, linked at the bottom of "Know before you go". */
   info?: { url: string; label: string }
 
-  /** A sealed note in an envelope near the top. Omit or null to hide it. */
+  /** A sealed note in an envelope near the top (a love note, a welcome…). Omit or null to hide it. */
   loveNote?: { to: string; from: string; body: string } | null
 
   days: DayConfig[]
@@ -156,7 +164,10 @@ export interface Copy {
   itineraryIntro: string
   packingTitle: string
   packedMessage: string
+  memoriesTitle: string
   memoriesSubtitle: string
+  /** "Love," / "Cheers," before the note's sign-off name. */
+  noteSignoff: string
   galleryTitle: string
   footerLine: string
   footerSmall: string

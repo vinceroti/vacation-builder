@@ -15,6 +15,7 @@ const scene = heroSvg({
   season: t.season,
   people: trip.people,
   pet: pet ? { kind: pet.kind, fur: pet.fur, stripes: pet.stripes, sweater: pet.sweater } : null,
+  tripType: t.tripType,
 })
 const snowOn = useLocalStorage('snowfall', true)
 const isDark = useDark()
@@ -32,7 +33,7 @@ const units = computed(() => [
 ])
 const today = computed(() => days.find((d) => d.id === todayId.value))
 // Tap-to-twinkle: tap the village for party lights, tap a window to switch it on/off,
-// tap the little couple for a heart.
+// tap the little people for a heart (or a star).
 const party = ref(false)
 const love = ref(false)
 const wag = ref(false)
@@ -135,7 +136,7 @@ const countdownSr = computed(() => {
         <span class="sm:whitespace-nowrap">{{ trip.subtitle }}</span><span aria-hidden="true" class="hidden text-accent-ink sm:inline">&nbsp;·&nbsp;</span><span class="sr-only sm:hidden">, </span><span class="block whitespace-nowrap sm:inline">{{ t.dates }}</span>
       </p>
       <p data-hero-in class="hero-shadow script mt-1 inline-flex items-center gap-2 text-3xl leading-none text-ink">
-        <template v-if="t.names.length === 2">
+        <template v-if="t.couple && t.names.length === 2">
           {{ t.names[0] }}
           <TripIcon name="heart" :size="20" class="heart-beat fill-heart text-heart dark:fill-heart-300 dark:text-heart-300" />
           <span class="sr-only">and</span>

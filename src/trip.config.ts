@@ -14,6 +14,7 @@ export default defineTrip({
   title: 'Lake Tahoe',
   subtitle: 'A Winter Cabin Weekend',
   place: 'South Lake Tahoe, California',
+  tripType: 'couple',
   people: [
     { name: 'Alex', skin: 'medium', hair: '#2b1d16', hairStyle: 'long' },
     { name: 'Sam', skin: 'light', hair: '#8a5a32', hairStyle: 'short' },

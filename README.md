@@ -36,6 +36,21 @@ Vue 3 + Vite + TypeScript, Tailwind CSS v4, GSAP (lazy-loaded). Uses yarn.
   </tr>
 </table>
 
+**Couples, families or friends.** Set `tripType` and the tone follows: couples get hearts, a love
+note and romantic wording; families and friends get stars and wording to match ("the whole family",
+"Memories of the crew"…). Mark people as `kid: true` and they're drawn smaller.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/hero-family.webp" alt="Family trip: Orlando, two adults and two smaller kids with their dog on the beach"></td>
+    <td width="50%"><img src="docs/screenshots/hero-friends.webp" alt="Friends trip: four friends in winter coats by the lake cabins, a star floating above them"></td>
+  </tr>
+  <tr>
+    <td align="center"><code>tripType: 'family'</code></td>
+    <td align="center"><code>tripType: 'friends'</code></td>
+  </tr>
+</table>
+
 **Made for phones first.**
 
 <table>
@@ -82,8 +97,8 @@ yarn new-trip   # a few questions → writes src/trip.config.ts
 yarn dev        # http://localhost:5173
 ```
 
-The wizard asks where, when, who (plus a pet), which scene and palette, where you're staying, and
-whether to add a love note. It can look up the timezone and coordinates for you (via Open-Meteo's free
+The wizard asks where, when, who (and whether it's a couple, family or friends trip, plus any kids and a pet), which scene and palette, where you're staying, and
+whether to add a sealed note. It can look up the timezone and coordinates for you (via Open-Meteo's free
 geocoding; it asks first). It writes a skeleton itinerary, tips and a packing list for you to fill in.
 Your previous config is saved to `.trip.config.backup.ts`.
 
@@ -103,7 +118,7 @@ can see everything working before you start.
 Palettes: `christmas`, `alpine`, `coastal`, `tuscan`, `metro`. Page backgrounds stay neutral in all of them.
 
 Every scene has string lights you can **Twinkle**, windows you can tap on and off, and the travellers
-(1–4 of them, plus a dog or cat) standing in the foreground. They wear coats and beanies and carry cocoa in
+(1–6 of them, kids drawn smaller, plus a dog or cat) standing in the foreground. They wear coats and beanies and carry cocoa in
 winter, or tees with iced drinks in summer. `season` defaults from the scene and the trip dates.
 
 **Try other looks without editing anything:** add `?scene=beach&palette=coastal&season=summer` to the URL.
@@ -118,7 +133,9 @@ export default defineTrip({
   title: 'Lake Tahoe',                     // the big word in the hero
   subtitle: 'A Winter Cabin Weekend',
   place: 'South Lake Tahoe, California',   // for the link preview
+  tripType: 'couple',                      // 'couple' | 'family' | 'friends' (sets hearts vs stars + wording)
   people: [{ name: 'Alex', skin: 'medium', hair: '#2b1d16', hairStyle: 'long' }, { name: 'Sam' }],
+  // family example: [{ name: 'Dana' }, { name: 'Chris' }, { name: 'Lily', kid: true }]
   pet: { name: 'Biscuit', kind: 'dog', fur: '#c98d4e', sweater: true },   // or null
 
   scene: 'mountain-cabin',
@@ -133,7 +150,7 @@ export default defineTrip({
   stay: { name: 'Lakeside cabin', checkIn: { date: '2027-02-12', time: '16:00' }, checkOut: { … } },
   sunset: '~5:35 PM',                      // optional card
   info: { url: 'https://…', label: 'visitlaketahoe.com' },  // optional link under the tips
-  loveNote: { to: 'Alex', from: 'Sam', body: '…' },         // optional; blank lines = paragraphs
+  loveNote: { to: 'Alex', from: 'Sam', body: '…' },         // optional sealed note; blank lines = paragraphs
 
   days: [ … ],          // the itinerary (any number of days)
   tips: [ … ],          // "Know before you go" cards

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref } from 'vue'
 import { memoryPhotos, petPhotos, usPhotos, type Photo } from '../composables/usePhotos'
-import { copy, pet } from '../lib/trip'
+import { copy, pet, t } from '../lib/trip'
 import Doodle from './icons/Doodle.vue'
 import PetPeek from './icons/PetPeek.vue'
 import SnowCap from './SnowCap.vue'
@@ -31,7 +31,7 @@ const walls = computed(() =>
 
 // Dev-only placeholders so the wall's look is visible before photos are added.
 const placeholders = [
-  { doodle: 'heart', caption: 'our first photo?' },
+  { doodle: t.accent, caption: 'our first photo?' },
   { doodle: 'star', caption: 'that one trip…' },
   { doodle: 'swirl', caption: 'last summer' },
   { doodle: 'sparkle', caption: 'a favorite' },
@@ -49,9 +49,9 @@ const placeholders = [
     <div class="wrap">
       <div class="relative mx-auto max-w-2xl text-center" data-reveal>
         <p class="eyebrow">how we got here</p>
-        <h2 id="us-title" class="section-title mt-2">Memories of us</h2>
+        <h2 id="us-title" class="section-title mt-2">{{ copy.memoriesTitle }}</h2>
         <p class="mt-3 text-ink-soft">{{ copy.memoriesSubtitle }}</p>
-        <Doodle name="heart" :size="44" class="absolute -top-2 right-2 rotate-12 text-heart sm:right-10" />
+        <Doodle :name="t.accent" :size="44" class="absolute -top-2 right-2 rotate-12 text-heart sm:right-10" />
         <Doodle name="swirl" :size="70" class="absolute top-10 left-0 hidden text-glow sm:block" />
       </div>
 
@@ -63,7 +63,7 @@ const placeholders = [
             <p class="eyebrow mt-1">and our favorite little {{ pet?.kind === 'cat' ? 'furball' : 'buddy' }}</p>
             <h3 class="mt-1 font-display text-3xl text-ink sm:text-4xl">{{ pet?.name ?? 'Our pet' }}’s corner</h3>
             <Doodle name="sparkle" :size="34" class="absolute top-6 left-6 text-glow sm:left-16" />
-            <Doodle name="heart" :size="30" class="absolute top-10 right-6 -rotate-12 text-heart sm:right-16" />
+            <Doodle :name="t.accent" :size="30" class="absolute top-10 right-6 -rotate-12 text-heart sm:right-16" />
           </div>
 
           <ul

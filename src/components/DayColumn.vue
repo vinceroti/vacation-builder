@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { TripDay } from '../lib/trip'
+import { t, type TripDay } from '../lib/trip'
 import TripIcon from './icons/TripIcon.vue'
 import Doodle from './icons/Doodle.vue'
 
 const looks = [
   { tape: '', tilt: 'lg:-rotate-[0.6deg]', doodle: 'star' },
   { tape: 'tape-glow', tilt: 'lg:rotate-[0.5deg]', doodle: 'sparkle' },
-  { tape: 'tape-brand', tilt: 'lg:-rotate-[0.35deg]', doodle: 'heart' },
+  { tape: 'tape-brand', tilt: 'lg:-rotate-[0.35deg]', doodle: t.accent },
 ] as const
 
 const props = defineProps<{

@@ -13,9 +13,9 @@ import { copy, pet, t, trip } from '../lib/trip'
     <PetPeek v-if="pet" :size="70" sweater class="absolute -top-[46px] right-[12%] z-10 sm:right-[18%]" />
     <div class="wrap flex flex-col items-center gap-4 py-14 text-center">
       <div class="flex items-end gap-3">
-        <Doodle name="heart" :size="22" class="mb-1 -rotate-12 text-heart-300" />
+        <Doodle :name="t.accent" :size="22" class="mb-1 -rotate-12 text-heart-300" />
         <TripIcon name="pin" :size="30" class="text-brand-300" />
-        <Doodle name="heart" :size="22" class="mb-1 rotate-12 text-heart-300" />
+        <Doodle :name="t.accent" :size="22" class="mb-1 rotate-12 text-heart-300" />
       </div>
       <p class="script text-2xl text-glow-200">{{ copy.footerLine }}</p>
       <p class="font-display text-xl">

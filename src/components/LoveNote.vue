@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { trip } from '../lib/trip'
+import { copy, t, trip } from '../lib/trip'
 import Doodle from './icons/Doodle.vue'
 import TripIcon from './icons/TripIcon.vue'
 
@@ -41,7 +41,8 @@ const paragraphs = (loveNote?.body ?? '').split(/\n\s*\n/).map((p) => p.trim())
           class="seal absolute top-[46%] left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-heart text-snow shadow-md"
           aria-hidden="true"
         >
-          <TripIcon name="heart" :size="24" class="fill-snow/90" />
+          <TripIcon v-if="t.couple" name="heart" :size="24" class="fill-snow/90" />
+          <Doodle v-else name="star" :size="26" class="text-snow/90" />
         </span>
         <span
           class="script absolute -right-3 -bottom-8 rotate-[-6deg] text-xl text-accent-ink transition-opacity sm:-right-20 sm:bottom-6"
@@ -71,8 +72,8 @@ const paragraphs = (loveNote?.body ?? '').split(/\n\s*\n/).map((p) => p.trim())
               {{ p }}
             </p>
             <p class="script mt-1 flex items-center gap-2 text-[1.7rem] leading-[2.75rem] text-accent-ink">
-              Love, {{ loveNote.from }}
-              <Doodle name="heart" :size="30" class="text-heart" />
+              {{ copy.noteSignoff }} {{ loveNote.from }}
+              <Doodle :name="t.accent" :size="30" class="text-heart" />
             </p>
           </article>
         </div>

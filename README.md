@@ -23,20 +23,23 @@ Vue 3 + Vite + TypeScript, Tailwind CSS v4, GSAP (lazy-loaded). Uses yarn.
     <td width="50%"><img src="docs/screenshots/hero-city.webp" alt="City scene: Lisbon, a row of townhouses with café awnings and street lamps"></td>
   </tr>
   <tr>
-    <td align="center"><code>beach</code> · <code>coastal</code></td>
-    <td align="center"><code>city</code> · <code>metro</code></td>
-  </tr>
-  <tr>
     <td><img src="docs/screenshots/hero-countryside-dark.webp" alt="Countryside scene at night: Tuscany, a farmhouse and pergola strung with lights"></td>
     <td><img src="docs/screenshots/hero-mountain-cabin-dark.webp" alt="Mountain cabin scene at night: lit cabins on a lake under snowy peaks"></td>
   </tr>
-  <tr>
-    <td align="center"><code>countryside</code> · <code>tuscan</code> (night)</td>
-    <td align="center"><code>mountain-cabin</code> · <code>alpine</code> (night)</td>
-  </tr>
 </table>
 
-**Couples, families or friends.** Set `tripType` and the whole tone follows:
+**Couples, families or friends.** Set `tripType` and the tone follows:
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/hero-family.webp" alt="Family trip: Orlando, two adults and two smaller kids with their dog on the beach"></td>
+    <td width="50%"><img src="docs/screenshots/hero-friends.webp" alt="Friends trip: four friends in winter coats by the lake cabins, a star floating above them"></td>
+  </tr>
+  <tr>
+    <td align="center"><code>family</code></td>
+    <td align="center"><code>friends</code></td>
+  </tr>
+</table>
 
 | | Couple | Family | Friends |
 |---|---|---|---|
@@ -45,71 +48,33 @@ Vue 3 + Vite + TypeScript, Tailwind CSS v4, GSAP (lazy-loaded). Uses yarn.
 | Tap the travellers | a heart pops | a star pops and the kids hop | a burst of confetti |
 | Countdown | "only 42 more sleeps!" | "only 42 more sleeps!" | "42 days till we're all together!" |
 | Sealed note | love letter in an envelope | welcome letter in an envelope | a postcard that flips over |
-| Wording | "just the two of us", "Memories of us" | "the whole family", "Family memories" | "the whole crew", "Memories of the crew" |
 
 Mark people as `kid: true` and they're drawn smaller. Leave `tripType` out and it's guessed: any kids
 means family, two people means couple, otherwise friends.
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/hero-family.webp" alt="Family trip: Orlando, two adults and two smaller kids with their dog on the beach"></td>
-    <td width="50%"><img src="docs/screenshots/hero-friends.webp" alt="Friends trip: four friends in winter coats by the lake cabins, a star floating above them"></td>
-  </tr>
-  <tr>
-    <td align="center"><code>tripType: 'family'</code></td>
-    <td align="center"><code>tripType: 'friends'</code></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/note-family.webp" alt="An opened envelope with a welcome letter from Mom and Dad, signed with a star"></td>
-    <td><img src="docs/screenshots/note-postcard.webp" alt="The back of a postcard with a message to the crew and a teal star stamp"></td>
-  </tr>
-  <tr>
-    <td align="center">Family: a welcome letter</td>
-    <td align="center">Friends: a postcard (tap to flip)</td>
-  </tr>
-</table>
-
-<p align="center"><img src="docs/screenshots/tap-confetti.webp" width="460" alt="Four friends in winter coats with confetti bursting above them"><br><sub>Tap the friends for confetti</sub></p>
-
-**Made for phones first.**
+**Made for phones first**, dark mode included:
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/mobile-mountain-cabin.webp" alt="Mobile view of the mountain cabin trip"></td>
-    <td><img src="docs/screenshots/mobile-beach.webp" alt="Mobile view of the beach trip"></td>
-    <td><img src="docs/screenshots/mobile-city.webp" alt="Mobile view of the city trip"></td>
-    <td><img src="docs/screenshots/mobile-countryside.webp" alt="Mobile view of the countryside trip"></td>
+    <td width="33%"><img src="docs/screenshots/mobile-mountain-cabin.webp" alt="Mobile view of the mountain cabin trip"></td>
+    <td width="33%"><img src="docs/screenshots/mobile-beach.webp" alt="Mobile view of the beach trip"></td>
+    <td width="33%"><img src="docs/screenshots/itinerary-dark-mobile.webp" alt="The itinerary on a phone in dark mode, with day tabs"></td>
   </tr>
 </table>
 
-**A sealed love note and the trip at a glance** (dates, stay, live forecast, sunset):
+**A sealed note and the trip at a glance** (dates, stay, live forecast, sunset):
 
 ![An open envelope with a handwritten note on lined paper, above four cards: dates, stay, forecast and sunset](docs/screenshots/note-and-glance.webp)
 
 **An itinerary that knows what time it is.** The current or next stop lights up on its own, with
-"Or…" alternatives, booking tags and handwritten margin notes:
+"Or…" alternatives, booking tags and handwritten margin notes. Any trip length works: on desktop
+every day is visible, and phones get day tabs.
 
 ![Three day columns with timeline items, an "Up next" highlight and an alternative activity](docs/screenshots/itinerary.webp)
 
-Any trip length works. A week-long trip shows every day on desktop, with leftovers centred, and uses day tabs on phones:
-
-<p align="center"><img src="docs/screenshots/itinerary-week.webp" width="620" alt="A seven-day itinerary in a three-column grid, with the last day centred on its own row"></p>
-
-**Practical tips and a packing checklist** (it remembers what you've ticked):
-
-![Tip cards for getting there and bringing the dog, next to a notepad packing checklist](docs/screenshots/know-before-you-go.webp)
-
-<table>
-  <tr>
-    <td width="32%"><img src="docs/screenshots/itinerary-dark-mobile.webp" alt="The itinerary on a phone in dark mode, with day tabs"></td>
-    <td>
-      <p><b>Dark mode</b> everywhere, and day tabs on phones.</p>
-      <p><b>Plus:</b> a polaroid "Memories of us" wall (and one for the pet), a post-trip photo gallery with a lightbox,
-      falling snow, tap-to-twinkle lights, and a link-preview image generated from your scene:</p>
-      <img src="public/og-image.png" alt="Link preview image: the cabin scene at night with the trip title">
-    </td>
-  </tr>
-</table>
+**Plus:** practical tips and a packing checklist that remembers what you've ticked, a polaroid
+"memories" wall (and one for the pet), a post-trip photo gallery with a lightbox, falling snow,
+tap-to-twinkle lights, and a link-preview image generated from your scene.
 
 ## Start a new trip
 

@@ -24,8 +24,8 @@ const [{ default: config }, { resolveTrip }, { heroSvg, inlineVars, SCENE_W, SCE
 await vite.close()
 
 const t = resolveTrip(config)
-const night = themeVars(t.sceneId, t.paletteId, t.season, true)
-const pal = getPalette(t.paletteId)
+const night = themeVars(t.sceneId, t.paletteId, t.season, true, t.tripType)
+const pal = getPalette(t.paletteId, t.tripType)
 const font = (f) => {
   const buf = readFileSync(`${root}node_modules/@fontsource/${f}`)
   return opentype.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength))

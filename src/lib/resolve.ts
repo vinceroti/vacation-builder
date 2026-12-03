@@ -90,6 +90,8 @@ export function resolveTrip(config: TripConfig, o: Overrides = {}) {
     footerSmall: `made with ${tripType === 'friends' ? 'good company' : 'love'} (and a lot of ${season === 'winter' ? 'cocoa' : 'sunscreen'})`,
     footerWhen: christmassy ? `Christmas ${year(first)}` : `${MONTHS[month - 1]} ${year(first)}`,
     sceneHint: `psst… tap ${scene.tapWhat}`,
+    sleepsMany: tripType === 'friends' ? '{n} days till we’re all together!' : 'only {n} more sleeps!',
+    sleepsOne: tripType === 'friends' ? 'tomorrow, we’re all together!' : 'just one more sleep!',
     ...config.copy,
   }
 

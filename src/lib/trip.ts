@@ -19,5 +19,5 @@ export type { TripDay } from './resolve'
 // Previewing a different look: swap the build-time theme for the requested one.
 if (typeof document !== 'undefined' && (overrides.scene || overrides.palette || overrides.season)) {
   const el = document.getElementById('trip-theme')
-  if (el) el.textContent = themeCss(t.sceneId, t.paletteId, t.season)
+  if (el) el.textContent = themeCss(t.sceneId, t.paletteId, t.season, t.tripType)
 }

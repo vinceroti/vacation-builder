@@ -37,14 +37,28 @@ function onKey(e: KeyboardEvent, i: number) {
 }
 
 const focusFor = (id: string) => (focusItem.value?.day === id ? focusItem.value : null)
-// Side-by-side columns fit up to three days; longer trips use tabs at every width.
-const tabMode = computed(() => !isDesktop.value || days.length > 3)
+// Phones and tablets get tabs. On desktop every day is visible: 1–3 days side by side,
+// 4 as a 2×2 grid, and longer trips wrap three to a row.
+const tabMode = computed(() => !isDesktop.value)
 const cols: Record<number, string> = {
   1: 'lg:mx-auto lg:max-w-2xl',
   2: 'lg:grid-cols-2 lg:gap-6 xl:gap-8',
   3: 'lg:grid-cols-[1fr_1.3fr_1fr] lg:gap-5 xl:gap-7',
+  4: 'lg:grid-cols-2 lg:gap-x-6 lg:gap-y-10 xl:gap-x-8',
 }
-const gridCols = computed(() => (tabMode.value ? 'lg:mx-auto lg:max-w-3xl' : (cols[days.length] ?? '')))
+const gridCols = computed(() =>
+  tabMode.value ? '' : (cols[days.length] ?? 'lg:grid-cols-6 lg:gap-x-5 lg:gap-y-10 xl:gap-x-7'),
+)
+// Five or more days: a 6-track grid, two tracks per day, so leftover days in the last row sit centred.
+const wide = days.length > 4
+function cellClass(i: number) {
+  if (tabMode.value || !wide) return ''
+  const n = days.length
+  const rest = n % 3
+  if (rest === 1 && i === n - 1) return 'lg:col-span-2 lg:col-start-3'
+  if (rest === 2 && i === n - 2) return 'lg:col-span-2 lg:col-start-2'
+  return 'lg:col-span-2'
+}
 </script>
 
 <template>
@@ -103,6 +117,7 @@ const gridCols = computed(() => (tabMode.value ? 'lg:mx-auto lg:max-w-3xl' : (co
           v-show="!tabMode || active === d.id"
           :id="`panel-${d.id}`"
           :key="d.id"
+          :class="cellClass(i)"
           :role="tabMode ? 'tabpanel' : undefined"
           :aria-labelledby="tabMode ? `tab-${d.id}` : undefined"
           :tabindex="tabMode ? 0 : undefined"

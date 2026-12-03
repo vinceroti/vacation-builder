@@ -33,7 +33,7 @@ const units = computed(() => [
 ])
 const today = computed(() => days.find((d) => d.id === todayId.value))
 // Tap-to-twinkle: tap the village for party lights, tap a window to switch it on/off,
-// tap the little people for a heart (or a star).
+// tap the little people for a heart (couples), stars + hopping kids (families) or confetti (friends).
 const party = ref(false)
 const love = ref(false)
 const wag = ref(false)
@@ -166,7 +166,7 @@ const countdownSr = computed(() => {
           </div>
           <p class="hero-shadow mt-2.5 text-sm font-medium text-ink">until check-in · {{ checkInLine }}</p>
           <p v-if="sleeps > 0" class="hero-shadow script mt-1 text-2xl text-accent-ink dark:text-glow-200">
-            {{ sleeps === 1 ? 'just one more sleep!' : `only ${sleeps} more sleeps!` }}
+            {{ sleeps === 1 ? copy.sleepsOne : copy.sleepsMany.replace('{n}', String(sleeps)) }}
           </p>
           <p v-else class="hero-shadow script mt-1 text-2xl text-accent-ink dark:text-glow-200">it's today!!</p>
         </template>
@@ -286,8 +286,13 @@ h1[data-hero-in] {
 
 .hero-scene .hs-heart,
 .hero-scene .hs-steam,
+.hero-scene .hs-kid,
+.hero-scene .hs-confetti > *,
 .hero-scene #h-pup {
   transform-box: fill-box;
+}
+.hero-scene .hs-confetti > * {
+  transform-origin: center;
 }
 .hero-scene .hs-tail {
   transform-box: fill-box;
@@ -304,6 +309,9 @@ h1[data-hero-in] {
   .hero-scene .hs-heart { animation: hs-float 3.2s ease-in-out infinite; }
   .hero-scene.hs-love .hs-heart { animation: hs-pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), hs-float 3.2s 0.9s ease-in-out infinite; }
   .hero-scene .hs-steam { animation: hs-steam 2.6s ease-in-out infinite; }
+  .hero-scene.hs-love .hs-confetti > * { animation: hs-confetti 1.3s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+  .hero-scene.hs-love .hs-kid { animation: hs-hop 0.45s ease-out 3; }
+  .hero-scene.hs-love .hs-kid + .hs-kid { animation-delay: 0.12s; }
   .hero-scene .hs-tail { animation: hs-wag 0.5s ease-in-out infinite alternate; }
   .hero-scene.hs-wag .hs-tail { animation-duration: 0.12s; }
   .hero-scene.hs-wag #h-pup { transform-origin: 50% 100%; animation: hs-hop 0.5s ease-out 2; }
@@ -316,6 +324,11 @@ h1[data-hero-in] {
   40% { transform: translateY(-6px); }
 }
 @keyframes hs-twinkle { to { opacity: 0.25; } }
+@keyframes hs-confetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  60% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
+  100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 26px)) rotate(var(--rot)); }
+}
 @keyframes hs-float {
   50% { transform: translateY(-4px) scale(1.06); }
 }

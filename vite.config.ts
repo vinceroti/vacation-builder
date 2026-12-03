@@ -44,7 +44,7 @@ function trip(siteUrl: string | undefined): Plugin {
         `<meta property="og:image:height" content="630" />`,
         `<meta property="og:image:alt" content="${esc(`An illustrated ${t.scene.label.toLowerCase()} at night, strung with lights.`)}" />`,
         `<meta name="twitter:card" content="summary_large_image" />`,
-        `<style id="trip-theme">${themeCss(t.sceneId, t.paletteId, t.season)}</style>`,
+        `<style id="trip-theme">${themeCss(t.sceneId, t.paletteId, t.season, t.tripType)}</style>`,
       ]
         .filter(Boolean)
         .join('\n    ')

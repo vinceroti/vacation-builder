@@ -174,6 +174,9 @@ export interface Copy {
   /** e.g. "Winter 2027", shown in the footer. */
   footerWhen: string
   sceneHint: string
+  /** Under the countdown. `{n}` is the number of nights to go. */
+  sleepsMany: string
+  sleepsOne: string
 }
 
 /** Identity helper: gives `src/trip.config.ts` full type checking and autocomplete. */

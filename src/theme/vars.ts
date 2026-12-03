@@ -4,15 +4,21 @@
  * themed); the OG image script uses the same values with the night colours inlined.
  */
 import { getScene, type Season } from '../scene'
-import { getPalette } from './palettes'
+import { getPalette, type TripType } from './palettes'
 
 const alpha = (hex: string, a: number) => {
   const n = parseInt(hex.slice(1), 16)
   return `rgb(${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255} / ${a})`
 }
 
-export function themeVars(sceneId: string, paletteId: string, season: Season, dark: boolean): Record<string, string> {
-  const p = getPalette(paletteId)
+export function themeVars(
+  sceneId: string,
+  paletteId: string,
+  season: Season,
+  dark: boolean,
+  tripType: TripType = 'couple',
+): Record<string, string> {
+  const p = getPalette(paletteId, tripType)
   const brand = {
     brand: p.brand, 'brand-600': p.brand600, 'brand-300': p.brand300,
     heart: p.heart, 'heart-300': p.heart300,
@@ -62,9 +68,9 @@ export function themeVars(sceneId: string, paletteId: string, season: Season, da
 const block = (sel: string, vars: Record<string, string>, scheme: string) =>
   `${sel}{${Object.entries(vars).map(([k, v]) => `--${k}:${v};`).join('')}color-scheme:${scheme}}`
 
-export function themeCss(sceneId: string, paletteId: string, season: Season): string {
+export function themeCss(sceneId: string, paletteId: string, season: Season, tripType: TripType = 'couple'): string {
   return (
-    block(':root', themeVars(sceneId, paletteId, season, false), 'light') +
-    block('.dark', themeVars(sceneId, paletteId, season, true), 'dark')
+    block(':root', themeVars(sceneId, paletteId, season, false, tripType), 'light') +
+    block('.dark', themeVars(sceneId, paletteId, season, true, tripType), 'dark')
   )
 }

@@ -36,9 +36,19 @@ Vue 3 + Vite + TypeScript, Tailwind CSS v4, GSAP (lazy-loaded). Uses yarn.
   </tr>
 </table>
 
-**Couples, families or friends.** Set `tripType` and the tone follows: couples get hearts, a love
-note and romantic wording; families and friends get stars and wording to match ("the whole family",
-"Memories of the crew"…). Mark people as `kid: true` and they're drawn smaller.
+**Couples, families or friends.** Set `tripType` and the whole tone follows:
+
+| | Couple | Family | Friends |
+|---|---|---|---|
+| Accent colour | the palette's rose/red | sunny coral | bright teal |
+| Doodles | hearts | stars | stars |
+| Tap the travellers | a heart pops | a star pops and the kids hop | a burst of confetti |
+| Countdown | "only 42 more sleeps!" | "only 42 more sleeps!" | "42 days till we're all together!" |
+| Sealed note | love letter in an envelope | welcome letter in an envelope | a postcard that flips over |
+| Wording | "just the two of us", "Memories of us" | "the whole family", "Family memories" | "the whole crew", "Memories of the crew" |
+
+Mark people as `kid: true` and they're drawn smaller. Leave `tripType` out and it's guessed: any kids
+means family, two people means couple, otherwise friends.
 
 <table>
   <tr>
@@ -49,7 +59,17 @@ note and romantic wording; families and friends get stars and wording to match (
     <td align="center"><code>tripType: 'family'</code></td>
     <td align="center"><code>tripType: 'friends'</code></td>
   </tr>
+  <tr>
+    <td><img src="docs/screenshots/note-family.webp" alt="An opened envelope with a welcome letter from Mom and Dad, signed with a star"></td>
+    <td><img src="docs/screenshots/note-postcard.webp" alt="The back of a postcard with a message to the crew and a teal star stamp"></td>
+  </tr>
+  <tr>
+    <td align="center">Family: a welcome letter</td>
+    <td align="center">Friends: a postcard (tap to flip)</td>
+  </tr>
 </table>
+
+<p align="center"><img src="docs/screenshots/tap-confetti.webp" width="460" alt="Four friends in winter coats with confetti bursting above them"><br><sub>Tap the friends for confetti</sub></p>
 
 **Made for phones first.**
 
@@ -70,6 +90,10 @@ note and romantic wording; families and friends get stars and wording to match (
 "Or…" alternatives, booking tags and handwritten margin notes:
 
 ![Three day columns with timeline items, an "Up next" highlight and an alternative activity](docs/screenshots/itinerary.webp)
+
+Any trip length works. A week-long trip shows every day on desktop, with leftovers centred, and uses day tabs on phones:
+
+<p align="center"><img src="docs/screenshots/itinerary-week.webp" width="620" alt="A seven-day itinerary in a three-column grid, with the last day centred on its own row"></p>
 
 **Practical tips and a packing checklist** (it remembers what you've ticked):
 
@@ -133,7 +157,7 @@ export default defineTrip({
   title: 'Lake Tahoe',                     // the big word in the hero
   subtitle: 'A Winter Cabin Weekend',
   place: 'South Lake Tahoe, California',   // for the link preview
-  tripType: 'couple',                      // 'couple' | 'family' | 'friends' (sets hearts vs stars + wording)
+  tripType: 'couple',                      // 'couple' | 'family' | 'friends' (accent colour, doodles, wording, note style)
   people: [{ name: 'Alex', skin: 'medium', hair: '#2b1d16', hairStyle: 'long' }, { name: 'Sam' }],
   // family example: [{ name: 'Dana' }, { name: 'Chris' }, { name: 'Lily', kid: true }]
   pet: { name: 'Biscuit', kind: 'dog', fur: '#c98d4e', sweater: true },   // or null
@@ -181,7 +205,7 @@ export default defineTrip({
 }
 ```
 
-Up to three days show side by side on desktop; longer trips (and phones) get day tabs.
+Any length works. On desktop every day is visible (side by side up to three, then a grid: 2×2 for four days, three to a row after that); phones and tablets get day tabs.
 
 ### Tips
 

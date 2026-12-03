@@ -365,6 +365,26 @@ const SCARF = ['var(--glow)', 'var(--heart)', 'var(--brand-300)', 'var(--heart-3
 const HAT = ['#f7f7f4', 'var(--heart)', 'var(--glow)', 'var(--brand-300)']
 const POM = ['var(--heart)', '#f7f7f4', 'var(--heart)', '#f7f7f4']
 
+/** Hidden confetti that bursts out when the group is tapped (friends trips). */
+function confetti(cx: number, cy: number) {
+  const colours = ['heart', 'glow', 'brand-300', 'heart-300']
+  const rand = rng(11)
+  let g = '<g class="hs-confetti">'
+  for (let i = 0; i < 18; i++) {
+    const a = -Math.PI / 2 + (rand() - 0.5) * 2.4
+    const d = 30 + rand() * 34
+    const dx = r1(Math.cos(a) * d)
+    const dy = r1(Math.sin(a) * d)
+    const rot = Math.round(rand() * 540 - 270)
+    const shape =
+      i % 3 === 0
+        ? `<circle cx="${cx}" cy="${cy}" r="2"`
+        : `<rect x="${cx - 1.5}" y="${cy - 3}" width="3" height="6" rx=".6"`
+    g += `${shape} opacity="0" style="fill:var(--${colours[i % colours.length]});--dx:${dx}px;--dy:${dy}px;--rot:${rot}deg;animation-delay:${r1(rand() * 0.08)}s"/>`
+  }
+  return g + '</g>'
+}
+
 const HEART = (cx: number, y: number) =>
   `M${cx} ${y}c-3-2.2-6-4.6-6-7.6 0-2.2 2.6-3.6 4.4-2.2.7.5 1.2 1.1 1.6 1.8.4-.7.9-1.3 1.6-1.8 1.8-1.4 4.4 0 4.4 2.2 0 3-3 5.4-6 7.6z`
 const STAR = (cx: number, y: number) =>
@@ -408,6 +428,7 @@ export function party(
     const p = group[i]
     const x = xs[i]
     const rel = n === 1 ? 0 : i / (n - 1) - 0.5
+    if (p.kid) out += '<g class="hs-kid">'
     out += figure(x, fy, {
       season,
       skin: skinOf(p.skin),
@@ -421,6 +442,7 @@ export function party(
       side: rel <= 0 ? 1 : -1,
       scale: p.kid ? 0.72 : 1,
     })
+    if (p.kid) out += '</g>'
   }
   const right = xs[n - 1]
   if (petLook) {
@@ -437,6 +459,7 @@ export function party(
         ? `<path class="hs-heart" d="${HEART(cx, fy - 64)}" ${fill('heart')}/>`
         : `<path class="hs-heart" d="${STAR(cx, fy - 64)}" ${fill('glow')}/>`
   }
+  if (type === 'friends') out += confetti(cx, fy - 58)
   out += '</g>'
   return out
 }

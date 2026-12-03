@@ -68,6 +68,18 @@ export const palettes: Record<string, Palette> = {
   },
 }
 
-export function getPalette(id: string): Palette {
-  return palettes[id] ?? palettes.christmas
+/**
+ * The accent ("heart") colours shift with the kind of trip: couples keep the palette's own
+ * rose/red; families get a sunny coral, friends a bright teal. Ink colours pass WCAG AA.
+ */
+export const tripAccents: Record<'family' | 'friends', Pick<Palette, 'heart' | 'heart300' | 'accentInk' | 'accentInkDark'>> = {
+  family: { heart: '#e0682b', heart300: '#f7b088', accentInk: '#a8481a', accentInkDark: '#f8b892' },
+  friends: { heart: '#14897f', heart300: '#86d6cd', accentInk: '#0d6a62', accentInkDark: '#7fdcd2' },
+}
+
+export type TripType = 'couple' | 'family' | 'friends'
+
+export function getPalette(id: string, tripType: TripType = 'couple'): Palette {
+  const base = palettes[id] ?? palettes.christmas
+  return tripType === 'couple' ? base : { ...base, ...tripAccents[tripType] }
 }

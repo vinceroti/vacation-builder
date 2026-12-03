@@ -7,11 +7,64 @@ import TripIcon from './icons/TripIcon.vue'
 const open = ref(false)
 const loveNote = trip.loveNote
 const paragraphs = (loveNote?.body ?? '').split(/\n\s*\n/).map((p) => p.trim())
+const postcard = t.tripType === 'friends'
 </script>
 
 <template>
   <section v-if="loveNote" class="relative bg-page pt-4 pb-6 sm:pt-6" aria-label="A note">
     <div class="wrap flex flex-col items-center" data-reveal>
+      <!-- Friends: a postcard that flips over -->
+      <template v-if="postcard">
+        <button
+          type="button"
+          class="postcard relative block w-full max-w-[30rem] [perspective:1200px]"
+          :class="{ 'is-open': open }"
+          :aria-expanded="open"
+          aria-controls="love-letter"
+          @click="open = !open"
+        >
+          <span class="sr-only">{{ open ? 'Flip the postcard back' : `Read the postcard for ${loveNote.to}` }}</span>
+          <span class="pc-inner grid [transform-style:preserve-3d]" aria-hidden="true">
+            <!-- front -->
+            <span class="pc-face pc-front flex min-h-[13rem] flex-col sm:min-h-[20rem] items-center justify-center overflow-hidden rounded-lg border-[6px] border-white text-snow shadow-[0_14px_30px_-14px_rgb(26_34_56/0.5)]">
+              <span class="script text-2xl leading-none sm:text-3xl">greetings from</span>
+              <span class="mt-1 font-display text-5xl leading-none sm:text-6xl">{{ trip.title }}</span>
+              <Doodle name="star" :size="26" class="absolute top-4 left-5 -rotate-12 text-glow" />
+              <Doodle name="sparkle" :size="22" class="absolute right-6 bottom-5 text-glow-200" />
+            </span>
+            <!-- back -->
+            <span
+              id="love-letter"
+              class="pc-face pc-back grid min-h-[13rem] gap-4 rounded-lg sm:min-h-[20rem] sm:grid-cols-[1.5fr_1fr] bg-[var(--notepad)] p-5 text-left shadow-[0_14px_30px_-14px_rgb(26_34_56/0.5)] sm:p-6"
+            >
+              <span class="block border-b border-dashed border-line pb-4 sm:border-r sm:border-b-0 sm:pr-4 sm:pb-0">
+                <span class="script block text-xl leading-snug text-ink sm:text-[1.4rem]">Hey {{ loveNote.to.replace(/^the /i, '') }},</span>
+                <span v-for="(p, i) in paragraphs" :key="i" class="script mt-1 block text-lg leading-snug text-ink sm:text-[1.25rem]">{{ p }}</span>
+                <span class="script mt-1 block text-xl leading-snug text-accent-ink">{{ copy.noteSignoff }} {{ loveNote.from }}</span>
+              </span>
+              <span class="flex flex-row-reverse items-end gap-4 sm:flex-col sm:items-stretch sm:gap-0">
+                <span class="stamp ml-auto flex size-14 shrink-0 items-center justify-center bg-heart text-snow sm:size-16">
+                  <Doodle name="star" :size="26" class="text-snow/90" />
+                </span>
+                <span class="w-full space-y-3 pb-2 sm:mt-auto">
+                  <span class="script block border-b border-line pb-0.5 text-lg text-ink">to {{ loveNote.to }}</span>
+                  <span class="block border-b border-line" />
+                  <span class="block border-b border-line" />
+                </span>
+              </span>
+            </span>
+          </span>
+        </button>
+        <span class="script mt-3 text-xl text-accent-ink" aria-hidden="true">{{ open ? 'tap to flip back' : 'flip me!' }}</span>
+        <!-- screen readers get the message as text -->
+        <div class="sr-only" :aria-hidden="!open">
+          <p>Hey {{ loveNote.to.replace(/^the /i, '') }},</p>
+          <p v-for="(p, i) in paragraphs" :key="i">{{ p }}</p>
+          <p>{{ copy.noteSignoff }} {{ loveNote.from }}</p>
+        </div>
+      </template>
+
+      <template v-else>
       <!-- Envelope -->
       <button
         type="button"
@@ -78,6 +131,7 @@ const paragraphs = (loveNote?.body ?? '').split(/\n\s*\n/).map((p) => p.trim())
           </article>
         </div>
       </div>
+      </template>
     </div>
   </section>
 </template>
@@ -130,6 +184,34 @@ const paragraphs = (loveNote?.body ?? '').split(/\n\s*\n/).map((p) => p.trim())
 .is-open .seal {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.6);
+}
+.pc-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+.pc-front {
+  background:
+    radial-gradient(circle at 75% 25%, rgb(255 255 255 / 0.18), transparent 45%),
+    linear-gradient(150deg, var(--brand-600), var(--brand) 55%, var(--heart));
+}
+.pc-back {
+  transform: rotateY(180deg);
+}
+.is-open .pc-inner {
+  transform: rotateY(180deg);
+}
+.stamp {
+  border: 3px dotted rgb(255 255 255 / 0.7);
+  outline: 3px solid var(--heart);
+  rotate: 4deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pc-inner {
+    transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .postcard:not(.is-open) {
+    animation: nudge 4s ease-in-out 2s infinite;
+  }
 }
 @keyframes nudge {
   0%, 88%, 100% { rotate: 0deg; }

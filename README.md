@@ -103,8 +103,9 @@ can see everything working before you start.
 | `beach`          | summer          | a beach bar, beach huts, palms and a sailboat           |
 | `city`           | summer / winter | townhouses, cafés with awnings, lamps, a skyline        |
 | `countryside`    | summer / winter | a farmhouse, cypress lane, vineyard and a pergola       |
+| `japan-alps`     | winter          | a thatched farmhouse, torii, ryokan, onsen and a chairlift |
 
-Palettes: `christmas`, `alpine`, `coastal`, `tuscan`, `metro`. Page backgrounds stay neutral in all of them.
+Palettes: `christmas`, `alpine`, `coastal`, `tuscan`, `metro`, `japan` (which keeps its vermilion for every trip type). Page backgrounds stay neutral in all of them.
 
 Every scene has string lights you can **Twinkle**, windows you can tap on and off, and the travellers
 (1–6 of them, kids drawn smaller, plus a dog or cat) standing in the foreground. They wear coats and beanies and carry cocoa in
@@ -137,6 +138,7 @@ export default defineTrip({
   units: 'imperial',                       // or 'metric'
 
   stay: { name: 'Lakeside cabin', checkIn: { date: '2027-02-12', time: '16:00' }, checkOut: { … } },
+  // stays: [{ name: 'Hotel', from: '2027-02-12', to: '2027-02-13' }, …],  // optional: several places to sleep
   sunset: '~5:35 PM',                      // optional card
   info: { url: 'https://…', label: 'visitlaketahoe.com' },  // optional link under the tips
   loveNote: { to: 'Alex', from: 'Sam', body: '…' },         // optional sealed note; blank lines = paragraphs
@@ -147,7 +149,7 @@ export default defineTrip({
   memories: { … },      // photo captions, see below
   gallery: { … },
   unlisted: true,       // keep it out of search engines (default)
-  copy: { … },          // optional: override any line of text (tagline, footer, headings…)
+  copy: { … },          // optional: override any line of text (tagline, footer, countdownTo, headings…)
 })
 ```
 

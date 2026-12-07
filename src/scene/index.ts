@@ -12,6 +12,7 @@ import { mountainCabin } from './scenes/mountainCabin'
 import { beach } from './scenes/beach'
 import { city } from './scenes/city'
 import { countryside } from './scenes/countryside'
+import { japanAlps } from './scenes/japanAlps'
 
 export { SCENE_W, SCENE_H }
 export type { Season, Person, PetLook, SceneDef, TripType }
@@ -22,6 +23,7 @@ export const scenes: Record<string, SceneDef> = {
   beach,
   city,
   countryside,
+  'japan-alps': japanAlps,
 }
 
 export function getScene(id: string): SceneDef {

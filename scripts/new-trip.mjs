@@ -95,6 +95,7 @@ const SCENES = [
   { value: 'beach', label: 'Beach', hint: 'beach bar, beach huts, palms, a sailboat (summer)' },
   { value: 'city', label: 'City old town', hint: 'townhouses, cafés, lamps, a skyline (winter or summer)' },
   { value: 'countryside', label: 'Countryside & vineyards', hint: 'farmhouse, cypress lane, pergola (winter or summer)' },
+  { value: 'japan-alps', label: 'Japanese alps village', hint: 'thatched farmhouse, torii, ryokan, chairlift (winter)' },
 ]
 const PALETTES = [
   { value: 'christmas', label: 'Christmas', hint: 'pine, cranberry, gold' },
@@ -102,6 +103,7 @@ const PALETTES = [
   { value: 'coastal', label: 'Coastal', hint: 'navy, coral, sunshine' },
   { value: 'tuscan', label: 'Tuscan', hint: 'olive, terracotta, ochre' },
   { value: 'metro', label: 'Metro', hint: 'ink blue, rose, marigold' },
+  { value: 'japan', label: 'Japan', hint: 'indigo, vermilion, gold' },
 ]
 const SCENE_SEASONS = {
   'snowy-village': ['winter'],
@@ -109,8 +111,9 @@ const SCENE_SEASONS = {
   'mountain-cabin': ['winter', 'summer'],
   city: ['summer', 'winter'],
   countryside: ['summer', 'winter'],
+  'japan-alps': ['winter'],
 }
-const PALETTE_FOR = { 'snowy-village': 'christmas', 'mountain-cabin': 'alpine', beach: 'coastal', city: 'metro', countryside: 'tuscan' }
+const PALETTE_FOR = { 'snowy-village': 'christmas', 'mountain-cabin': 'alpine', beach: 'coastal', city: 'metro', countryside: 'tuscan', 'japan-alps': 'japan' }
 
 console.log(`\n${c.bold('✈  New trip')}  ${c.dim('Press Enter to accept the suggestion in (brackets).')}\n`)
 

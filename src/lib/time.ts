@@ -96,7 +96,14 @@ export function clockLabel(time: string): string {
 }
 
 /** Short zone name at that moment, e.g. "PST", "CET", "GMT+2". */
+// Intl only knows US abbreviations in en-US; these read better than "GMT+9".
+const ABBR: Record<string, string> = {
+  'Asia/Tokyo': 'JST', 'Asia/Seoul': 'KST', 'Asia/Shanghai': 'CST', 'Asia/Hong_Kong': 'HKT',
+  'Asia/Singapore': 'SGT', 'Asia/Kolkata': 'IST', 'Asia/Bangkok': 'ICT',
+}
+
 export function zoneAbbr(tz: string, at: Date): string {
+  if (ABBR[tz]) return ABBR[tz]
   return (
     new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'short' })
       .formatToParts(at)

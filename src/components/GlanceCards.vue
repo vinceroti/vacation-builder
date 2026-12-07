@@ -2,6 +2,7 @@
 import { copy, days, t, trip } from '../lib/trip'
 import { freezing, snowUnit, useForecast } from '../composables/useForecast'
 import TripIcon from './icons/TripIcon.vue'
+import { dateRange } from '../lib/time'
 
 const { data: forecast, failed } = useForecast()
 
@@ -14,6 +15,7 @@ const first = days[0]
 const last = days[days.length - 1]
 const dayRange = first === last ? first?.short : `${first?.short}–${last?.short}`
 const cardCount = 3 + (trip.sunset ? 1 : 0)
+const stays = trip.stays?.length ? trip.stays.map((s) => ({ name: s.name, when: dateRange(s.from, s.to) })) : null
 </script>
 
 <template>
@@ -38,9 +40,15 @@ const cardCount = 3 + (trip.sunset ? 1 : 0)
         <li class="frost glance relative rounded-3xl p-5 pt-6 tilt-r" data-reveal>
           <span class="tape !w-20 tape-glow" aria-hidden="true" />
           <TripIcon name="cabin" class="text-accent-ink" :size="26" />
-          <h3 class="mt-3 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">Stay</h3>
-          <p class="mt-1 font-display text-2xl text-ink">{{ trip.stay.name }}</p>
-          <p class="text-ink-soft">
+          <h3 class="mt-3 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">{{ stays ? 'Stays' : 'Stay' }}</h3>
+          <ul v-if="stays" class="mt-2 grid gap-2" role="list">
+            <li v-for="s in stays" :key="s.name">
+              <p class="font-display text-lg leading-tight text-ink">{{ s.name }}</p>
+              <p class="text-sm text-ink-soft">{{ s.when }}</p>
+            </li>
+          </ul>
+          <p v-if="!stays" class="mt-1 font-display text-2xl text-ink">{{ trip.stay.name }}</p>
+          <p v-if="!stays" class="text-ink-soft">
             Check-in {{ t.checkInLabel }} <span aria-hidden="true">·</span><span class="sr-only">,</span>
             check-out {{ t.checkOutLabel }}
           </p>

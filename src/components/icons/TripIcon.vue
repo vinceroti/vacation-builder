@@ -48,6 +48,12 @@ const paths: Record<string, string> = {
     '<path d="M12 2.5v5"/><path d="M12 7.5c-1.5 2.5-4 3.5-7 3.2.6-3 3.3-4.6 7-3.2zM12 7.5c1.5 2.5 4 3.5 7 3.2-.6-3-3.3-4.6-7-3.2z"/><path d="M12 7.5c-2 2.8-2.3 5.6-1 8.5 2-1.8 2.8-4.7 1-8.5zM12 7.5c2 2.8 2.3 5.6 1 8.5"/><circle cx="10.4" cy="18.6" r="1.4"/><circle cx="13.6" cy="18.6" r="1.4"/><circle cx="12" cy="20.8" r="1.4"/>',
   mugs:
     '<path d="M2.5 10h8v6.5a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3z" transform="rotate(-8 6.5 15)"/><path d="M13.5 10h8v6.5a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3z" transform="rotate(8 17.5 15)"/><path d="M12 7.6c-.8-1-2.6-.6-2.4.8.2 1 1.6 1.8 2.4 2.4.8-.6 2.2-1.4 2.4-2.4.2-1.4-1.6-1.8-2.4-.8z" style="fill:var(--heart);stroke:var(--heart)"/><path d="M5 6.5c-.6-.7.6-1.4 0-2.2M19 6.5c-.6-.7.6-1.4 0-2.2"/>',
+  ski:
+    '<path d="M4 20.5l16-5"/><path d="M6.5 17.5l3.5-7 3 2 3.5-2.5"/><circle cx="16" cy="5.5" r="1.8"/><path d="M10 10.5l2.5-3.2 3.3.8M13 12.5l-1.5 4.5"/><path d="M3 9l7 6"/>',
+  train:
+    '<rect x="5" y="3.5" width="14" height="13" rx="3"/><path d="M5 10h14M9 20l-1.5 1.5M15 20l1.5 1.5M8 16.5 7 20h10l-1-3.5"/><circle cx="8.5" cy="13.3" r=".9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13.3" r=".9" fill="currentColor" stroke="none"/>',
+  ramen:
+    '<path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0z"/><path d="M8 20h8"/><path d="M15 3.5 10 11M19 4.5l-7 6.5"/><path d="M7 11.5c0-1.5 1.3-1.5 1.3-3M10.5 11.5c0-1.5 1.3-1.5 1.3-3"/>',
   heart:
     '<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
   lookout:

@@ -23,6 +23,8 @@ export interface Palette {
   /** Accent text that passes contrast on the light page / dark page. */
   accentInk: string
   accentInkDark: string
+  /** Keep this palette's own accent for every trip type (its red is part of the look). */
+  fixedAccent?: boolean
 }
 
 export const palettes: Record<string, Palette> = {
@@ -66,6 +68,15 @@ export const palettes: Record<string, Palette> = {
     night950: '#11121d', night900: '#171929', night800: '#21243a', night700: '#3d4160',
     ink: '#1b1d2e', inkSoft: '#45485e', accentInk: '#a52a5a', accentInkDark: '#f6a9c6',
   },
+  japan: {
+    label: 'Japan (indigo, vermilion, gold)',
+    brand: '#22305a', brand600: '#34477f', brand300: '#9eb0d8',
+    heart: '#c8372d', heart300: '#f19a8f',
+    glow: '#f2b84b', glow200: '#f8dca3',
+    night950: '#10141f', night900: '#161b2c', night800: '#20263c', night700: '#3b4462',
+    ink: '#161b2e', inkSoft: '#414a63', accentInk: '#a92a22', accentInkDark: '#f6aaa0',
+    fixedAccent: true,
+  },
 }
 
 /**
@@ -81,5 +92,5 @@ export type TripType = 'couple' | 'family' | 'friends'
 
 export function getPalette(id: string, tripType: TripType = 'couple'): Palette {
   const base = palettes[id] ?? palettes.christmas
-  return tripType === 'couple' ? base : { ...base, ...tripAccents[tripType] }
+  return tripType === 'couple' || base.fixedAccent ? base : { ...base, ...tripAccents[tripType] }
 }

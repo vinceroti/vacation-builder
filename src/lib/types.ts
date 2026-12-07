@@ -5,8 +5,8 @@
  * Times are 24h "HH:MM" and dates are "YYYY-MM-DD", both in the trip's own `timezone`.
  */
 
-export type SceneId = 'snowy-village' | 'mountain-cabin' | 'beach' | 'city' | 'countryside'
-export type PaletteId = 'christmas' | 'alpine' | 'coastal' | 'tuscan' | 'metro'
+export type SceneId = 'snowy-village' | 'mountain-cabin' | 'beach' | 'city' | 'countryside' | 'japan-alps'
+export type PaletteId = 'christmas' | 'alpine' | 'coastal' | 'tuscan' | 'metro' | 'japan'
 
 export type IconName =
   | 'cabin' | 'sunset' | 'lights' | 'carolers' | 'dinner' | 'coffee' | 'gingerbread' | 'sleigh'
@@ -14,6 +14,7 @@ export type IconName =
   | 'mistletoe' | 'mugs' | 'heart' | 'lookout' | 'pup' | 'paw' | 'calendar' | 'parking'
   | 'mountain' | 'info' | 'shuttle' | 'pin' | 'plane' | 'beach' | 'wine' | 'camera' | 'map'
   | 'hike' | 'swim' | 'museum' | 'shopping' | 'bike' | 'boat' | 'ticket' | 'spa' | 'icecream'
+  | 'ski' | 'train' | 'ramen'
 
 export interface Traveller {
   name: string
@@ -132,6 +133,11 @@ export interface TripConfig {
     checkIn: { date: string; time: string }
     checkOut: { date: string; time: string }
   }
+  /**
+   * More than one place to sleep? List them all here and the Stay card shows each one.
+   * `stay` above still sets the countdown (use the first night).
+   */
+  stays?: { name: string; from: string; to: string }[]
   /** e.g. "~4:45 PM". Omit to hide the sunset card. */
   sunset?: string
   /** Official info page, linked at the bottom of "Know before you go". */
@@ -175,6 +181,8 @@ export interface Copy {
   footerWhen: string
   sceneHint: string
   /** Under the countdown. `{n}` is the number of nights to go. */
+  /** What the countdown counts to: "until check-in". */
+  countdownTo: string
   sleepsMany: string
   sleepsOne: string
 }

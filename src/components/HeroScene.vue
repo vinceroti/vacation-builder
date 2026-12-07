@@ -59,7 +59,7 @@ const sceneEl = ref<HTMLElement | null>(null)
 
 const countdownSr = computed(() => {
   const r = remaining.value
-  return `${r.days} days, ${r.hours} hours and ${r.minutes} minutes until check-in.`
+  return `${r.days} days, ${r.hours} hours and ${r.minutes} minutes until ${copy.countdownTo}.`
 })
 
 </script>
@@ -164,7 +164,7 @@ const countdownSr = computed(() => {
               <span class="mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-ink-soft">{{ u.l }}</span>
             </div>
           </div>
-          <p class="hero-shadow mt-2.5 text-sm font-medium text-ink">until check-in · {{ checkInLine }}</p>
+          <p class="hero-shadow mt-2.5 text-sm font-medium text-ink">until {{ copy.countdownTo }} · {{ checkInLine }}</p>
           <p v-if="sleeps > 0" class="hero-shadow script mt-1 text-2xl text-accent-ink dark:text-glow-200">
             {{ sleeps === 1 ? copy.sleepsOne : copy.sleepsMany.replace('{n}', String(sleeps)) }}
           </p>

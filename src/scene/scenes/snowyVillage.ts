@@ -1,5 +1,5 @@
-import { fill, lightsAlong, mountains, pine, pineRidge, pts, r1, swag, type Pt } from '../kit'
-import type { SceneDef } from '../types'
+import { fill, lightsAlong, mountains, pine, pineRidge, pts, r1, swag, type Pt } from '../kit.ts'
+import type { SceneDef } from '../types.ts'
 
 /** A half-timbered alpine village with an onion-dome church, strung with lights. */
 

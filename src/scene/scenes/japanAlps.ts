@@ -1,5 +1,5 @@
-import { fill, lightsAlong, mountains, pine, pineRidge, pts, r1, stroke, swag, type Pt } from '../kit'
-import type { SceneDef } from '../types'
+import { fill, lightsAlong, mountains, pine, pineRidge, pts, r1, stroke, swag, type Pt } from '../kit.ts'
+import type { SceneDef } from '../types.ts'
 
 /**
  * A snowy Japanese mountain village: jagged alps with a chairlift, a thatched gassho-zukuri

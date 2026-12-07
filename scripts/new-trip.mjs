@@ -353,7 +353,7 @@ const out = `/**
  * and per-person \`skin\` / \`hair\` / \`hairStyle\` for the little illustrated people.
  * Preview other looks: add ?scene=beach&palette=coastal&season=summer to the URL.
  */
-import { defineTrip } from './lib/types'
+import { defineTrip } from './lib/types.ts'
 
 export default defineTrip(${ts(config)})
 `

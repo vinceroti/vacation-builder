@@ -1,5 +1,5 @@
-import { cypress, fill, lightsAlong, pts, r1, rng, roundTree, stroke, swag, type Pt } from '../kit'
-import type { SceneDef } from '../types'
+import { cypress, fill, lightsAlong, pts, r1, rng, roundTree, stroke, swag, type Pt } from '../kit.ts'
+import type { SceneDef } from '../types.ts'
 
 /** Rolling hills, a vineyard, cypress-lined lane and a farmhouse with a pergola of lights. */
 

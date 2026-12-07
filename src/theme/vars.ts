@@ -3,8 +3,8 @@
  * The Vite plugin inlines the result into index.html (so the first paint is already
  * themed); the OG image script uses the same values with the night colours inlined.
  */
-import { getScene, type Season } from '../scene'
-import { getPalette, type TripType } from './palettes'
+import { getScene, type Season } from '../scene/index.ts'
+import { getPalette, type TripType } from './palettes.ts'
 
 const alpha = (hex: string, a: number) => {
   const n = parseInt(hex.slice(1), 16)

@@ -5,14 +5,14 @@
  * Colours are CSS custom properties, so the same scene re-lights itself for dark mode.
  * scripts/og-image.mjs reuses it with the night colours inlined (see `inlineVars`).
  */
-import { SCENE_H, SCENE_W, fill, party, r1, rng, stars, type Person, type PetLook, type Season, type TripType } from './kit'
-import type { SceneDef } from './types'
-import { snowyVillage } from './scenes/snowyVillage'
-import { mountainCabin } from './scenes/mountainCabin'
-import { beach } from './scenes/beach'
-import { city } from './scenes/city'
-import { countryside } from './scenes/countryside'
-import { japanAlps } from './scenes/japanAlps'
+import { SCENE_H, SCENE_W, fill, party, r1, rng, stars, type Person, type PetLook, type Season, type TripType } from './kit.ts'
+import type { SceneDef } from './types.ts'
+import { snowyVillage } from './scenes/snowyVillage.ts'
+import { mountainCabin } from './scenes/mountainCabin.ts'
+import { beach } from './scenes/beach.ts'
+import { city } from './scenes/city.ts'
+import { countryside } from './scenes/countryside.ts'
+import { japanAlps } from './scenes/japanAlps.ts'
 
 export { SCENE_W, SCENE_H }
 export type { Season, Person, PetLook, SceneDef, TripType }

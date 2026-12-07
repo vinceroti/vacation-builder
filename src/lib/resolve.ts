@@ -2,9 +2,9 @@
  * Turns the raw trip config into everything the site displays: day labels, the date
  * range, the season, and default copy. Pure, so the Vite plugin and scripts share it.
  */
-import { getScene, scenes, type Season } from '../scene'
-import { clockLabel, dateRange, dayLabel, dayOfMonth, monthShort, weekdayShort, year } from './time'
-import type { Copy, DayConfig, TripConfig } from './types'
+import { getScene, scenes, type Season } from '../scene/index.ts'
+import { clockLabel, dateRange, dayLabel, dayOfMonth, monthShort, weekdayShort, year } from './time.ts'
+import type { Copy, DayConfig, TripConfig } from './types.ts'
 
 export interface TripDay extends DayConfig {
   /** Stable id (the date). */

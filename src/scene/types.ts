@@ -1,4 +1,4 @@
-import type { Pt, Season } from './kit'
+import type { Pt, Season } from './kit.ts'
 
 /** What a scene draws. The composer (./index.ts) adds the sky, stars, sun, moon, lights and travellers. */
 export interface SceneParts {

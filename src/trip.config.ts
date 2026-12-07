@@ -8,7 +8,7 @@
  *
  * Preview other looks without editing: add ?scene=beach&palette=coastal&season=summer to the URL.
  */
-import { defineTrip } from './lib/types'
+import { defineTrip } from './lib/types.ts'
 
 export default defineTrip({
   title: 'Lake Tahoe',

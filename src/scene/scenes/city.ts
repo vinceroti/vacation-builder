@@ -1,5 +1,5 @@
-import { fill, lightsAlong, r1, rng, roundTree, stroke, swag, type Pt } from '../kit'
-import type { SceneDef } from '../types'
+import { fill, lightsAlong, r1, rng, roundTree, stroke, swag, type Pt } from '../kit.ts'
+import type { SceneDef } from '../types.ts'
 
 /** An old-town street: a skyline behind, a row of townhouses with cafés and awnings, strung with lights. */
 

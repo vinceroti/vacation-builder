@@ -1,5 +1,5 @@
-import { fill, lightsAlong, palm, pts, r1, rng, shimmer, stroke, swag, type Pt } from '../kit'
-import type { SceneDef } from '../types'
+import { fill, lightsAlong, palm, pts, r1, rng, shimmer, stroke, swag, type Pt } from '../kit.ts'
+import type { SceneDef } from '../types.ts'
 
 /** A beach at golden hour: a little beach bar, a row of beach huts, palms and a sailboat. */
 

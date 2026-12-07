@@ -1,5 +1,5 @@
-import { fill, lightsAlong, mountains, pine, pineRidge, pts, r1, rng, shimmer, stroke, swag, type Pt } from '../kit'
-import type { SceneDef } from '../types'
+import { fill, lightsAlong, mountains, pine, pineRidge, pts, r1, rng, shimmer, stroke, swag, type Pt } from '../kit.ts'
+import type { SceneDef } from '../types.ts'
 
 /** An A-frame cabin on a mountain lake, with a couple of little log cabins nearby. */
 

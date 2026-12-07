@@ -1,10 +1,10 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
-import config from './src/trip.config'
-import { resolveTrip } from './src/lib/resolve'
-import { themeCss } from './src/theme/vars'
-import { getPalette } from './src/theme/palettes'
+import config from './src/trip.config.ts'
+import { resolveTrip } from './src/lib/resolve.ts'
+import { themeCss } from './src/theme/vars.ts'
+import { getPalette } from './src/theme/palettes.ts'
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
